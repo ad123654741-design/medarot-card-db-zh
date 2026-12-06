@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>徽章戰士 Card Robottle RB｜繁體中文全卡表圖鑑（全 415 張）</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-badge">M</div>
+        <div>
+          <div class="brand-kicker">MEDAROT CARD ROBOTTLE RB • ZH-TW DATABASE</div>
+          <h1 class="brand-title">徽章戰士 Card Robottle RB 繁體中文全卡表</h1>
+        </div>
+      </div>
+      <nav class="nav-tabs" aria-label="主導覽">
+        <button class="nav-tab active" data-tab="cards">
+          🃏 全卡圖鑑 <span class="count-pill" id="tab-total-count">415</span>
+        </button>
+        <button class="nav-tab" data-tab="deck">
+          ★ 我的對戰書籤 <span class="count-pill" id="tab-deck-count">0</span>
+        </button>
+        <button class="nav-tab" data-tab="glossary">
+          📖 用語百科與規則速查 <span class="count-pill" id="tab-glossary-count">47</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <!-- TAB 1: CARDS -->
+    <section id="view-cards">
+      <div class="filter-panel">
+        <div class="search-row">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input
+              type="search"
+              id="search-input"
+              placeholder="輸入中文/日文卡名、機體型號 (如 KBT01-M)、技能名或效果關鍵字即時搜尋…"
+              autocomplete="off"
+            />
+            <button type="button" class="clear-search-btn" id="clear-search" title="清除搜尋">✕</button>
+          </div>
+          <div class="toolbar-btns">
+            <button type="button" class="btn" id="toggle-advanced">⚙️ 進階篩選</button>
+            <button type="button" class="btn" id="reset-filters">↺ 重設全部</button>
+            <button type="button" class="btn btn-primary" id="print-current">🖨️ 列印 / 匯出 PDF</button>
+          </div>
+        </div>
+
+        <div class="filter-group" id="filter-card-type">
+          <span class="filter-label">卡片種類</span>
+        </div>
+
+        <div class="filter-group" id="filter-attr-type">
+          <span class="filter-label">屬性類型</span>
+        </div>
+
+        <div class="advanced-box" id="advanced-box">
+          <div class="filter-group" id="filter-keywords">
+            <span class="filter-label">常見關鍵字</span>
+          </div>
+          <div class="filter-group">
+            <span class="filter-label">細項條件</span>
+            <select class="filter-select" id="filter-part">
+              <option value="">零件部位：全部</option>
+              <option value="R">右腕零件 (R)</option>
+              <option value="L">左腕零件 (L)</option>
+            </select>
+            <select class="filter-select" id="filter-gender">
+              <option value="">性別：全部</option>
+              <option value="M">M 型（男型）</option>
+              <option value="F">F 型（女型）</option>
+              <option value="N">N 型（中性）</option>
+            </select>
+            <select class="filter-select" id="filter-leg">
+              <option value="">腳部類型：全部</option>
+              <option value="二足型">二足型（2脚）</option>
+              <option value="多足型">多足型（多脚）</option>
+              <option value="車輛型">車輛型（車両）</option>
+              <option value="戰車型">戰車型（戦車）</option>
+              <option value="浮游型">浮游型（浮遊）</option>
+              <option value="飛行型">飛行型（飛行）</option>
+              <option value="潛水型">潛水型（潜水）</option>
+            </select>
+            <label class="checkbox-label">
+              <input type="checkbox" id="filter-medachange" />
+              僅顯示徽章變形（Medachange）
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="results-bar">
+        <div class="results-count">
+          篩選結果：<span class="num" id="result-count">0</span> 張卡牌
+        </div>
+        <div class="results-controls">
+          <select class="filter-select" id="sort-select" aria-label="排序方式">
+            <option value="id-asc">排序：預設編號 (1 → 415)</option>
+            <option value="power-desc">排序：戰力（高 → 低）</option>
+            <option value="cost-asc">排序：普攻充填費用（低 → 高）</option>
+            <option value="cool-asc">排序：急速冷卻費用（低 → 高）</option>
+            <option value="name-asc">排序：中文卡名</option>
+          </select>
+          <div class="view-toggle" role="group" aria-label="顯示模式">
+            <button type="button" class="active" data-mode="grid">🎴 圖鑑卡片牆</button>
+            <button type="button" data-mode="table">📋 速查清單</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="cards-container"></div>
+    </section>
+
+    <!-- TAB 2: MY DECK / BOOKMARKS -->
+    <section id="view-deck" style="display:none;">
+      <div class="deck-banner">
+        <div>
+          <h2 style="margin:0 0 4px;font-size:19px;font-weight:900;">★ 我的對戰書籤 / 牌組速查區</h2>
+          <div style="font-size:13px;color:var(--ink-sub);">
+            把你 Switch 牌組裡正在使用的卡點右下角「☆ 書籤」收藏進來，對戰時切換到這裡就能一頁對照所有中文效果！資料自動儲存在本機瀏覽器。
+          </div>
+        </div>
+        <div class="toolbar-btns">
+          <button type="button" class="btn btn-primary" id="print-deck">🖨️ 列印牌組速查表</button>
+          <button type="button" class="btn" id="export-deck">💾 匯出書籤碼</button>
+          <button type="button" class="btn" id="import-deck">📂 匯入書籤碼</button>
+          <button type="button" class="btn btn-danger" id="clear-deck">🗑️ 清空全部</button>
+        </div>
+      </div>
+      <div id="deck-container"></div>
+    </section>
+
+    <!-- TAB 3: GLOSSARY & RULES -->
+    <section id="view-glossary" style="display:none;">
+      <div class="glossary-section">
+        <h2>🧭 新手看卡指南（Switch 實戰對照）</h2>
+        <div class="guide-grid">
+          <div class="glossary-card">
+            <div class="glossary-term">六大屬性類型 <span class="glossary-jp">タイプ</span></div>
+            <div class="glossary-desc">
+              <span class="badge badge-射擊">射擊（藍）</span>
+              <span class="badge badge-格鬥">格鬥（紅）</span>
+              <span class="badge badge-防禦">防禦（黃）</span>
+              <span class="badge badge-輔助">輔助（水藍）</span>
+              <span class="badge badge-修復">修復（綠）</span>
+              <span class="badge badge-設陷">設陷（紫）</span>
+              <div style="margin-top:6px;">支援機與零件卡下方的「戦術」欄提供<strong>戰術庫存</strong>；戰術卡左上角圖示則代表發動時需消耗的<strong>戰術費用</strong>。</div>
+            </div>
+          </div>
+          <div class="glossary-card">
+            <div class="glossary-term">充填・散熱・急速冷卻 <span class="glossary-jp">充填 / 放熱 / 急速冷却</span></div>
+            <div class="glossary-desc">
+              機體左上角六角數字為<strong>普攻充填費用</strong>；發動主動行動時支付技能旁的<strong>充填費用</strong>。行動後機體會進入<strong>散熱狀態</strong>，可棄置等同<strong>急速冷卻費用</strong>的手牌來立即冷卻恢復行動！
+            </div>
+          </div>
+          <div class="glossary-card">
+            <div class="glossary-term">護盾與護盾門檻 <span class="glossary-jp">バリア / バリアリミット</span></div>
+            <div class="glossary-desc">
+              領袖初始與上限基本為 6 張護盾。每破 1 張護盾，防禦方能量 +1；護盾歸 0 時領袖再受攻擊即<strong>機能停止（敗北）</strong>。徽章力量等標示「護盾門檻 ≤ N」代表我方護盾在 N 張以下時才能發動逆轉！
+            </div>
+          </div>
+          <div class="glossary-card">
+            <div class="glossary-term">零件部位與原廠套裝 <span class="glossary-jp">R/L パーツ・純正ボーナス</span></div>
+            <div class="glossary-desc">
+              領袖可裝備右腕（R）與左腕（L）零件強化戰力或獲得新技能。若裝在對應的原廠機體上（例如美達比裝美達比機關槍），會額外觸發<strong>原廠套裝加成</strong>！
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="glossary-section">
+        <h2>🦿 領袖腳部類型與專屬腳部效果（共 7 種）</h2>
+        <div class="glossary-grid" id="leg-effects-grid"></div>
+      </div>
+
+      <div class="glossary-section">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
+          <h2 style="margin:0;">📖 官方用語百科全翻譯（共 47 條）</h2>
+          <input type="search" id="glossary-search" class="filter-select" style="width:260px;height:38px;" placeholder="搜尋術語、關鍵字或日文原文…" />
+        </div>
+        <div id="glossary-groups"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    原始日文資料與卡圖來源：<a href="https://medarot-island.com/cards" target="_blank" rel="noopener">メダロット島（medarot-island.com）</a>｜本繁體中文圖鑑專為台灣玩家對照遊玩製作，支援離線檢索與友善列印。
+  </footer>
+
+  <!-- CARD DETAIL MODAL -->
+  <div class="modal-backdrop" id="card-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div style="font-size:13px;font-weight:800;color:var(--ink-sub);" id="modal-breadcrumb">卡牌詳情</div>
+        <div class="modal-nav-group">
+          <button type="button" class="btn" id="modal-prev" title="上一張 (←)">← 上一張</button>
+          <button type="button" class="btn" id="modal-next" title="下一張 (→)">下一張 →</button>
+          <button type="button" class="modal-close" id="modal-close" title="關閉 (ESC)">✕</button>
+        </div>
+      </div>
+      <div class="modal-content" id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
